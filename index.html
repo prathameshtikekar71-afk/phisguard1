@@ -96,4 +96,18 @@ $('clearBtn').onclick=()=>{$('urlInput').value='';$('messageInput').value='';$('
 $('newBtn').onclick=()=>{$('clearBtn').click();document.getElementById('scanner').scrollIntoView({behavior:'smooth'})};
 $('copyBtn').onclick=()=>{if(!lastReport)return;let text=`PHISHGUARD AI — ${lastReport.type} ANALYSIS\\nRisk index: ${lastReport.score}/100\\nInput: ${lastReport.subject}\\n\\n`+lastReport.signals.map(s=>`${s.title} (+${s.weight})\\n${s.why}`).join('\n\n')+'\n\n'+adviceFor(lastReport.score,lastReport.type).map(x=>'• '+x).join('\n');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast('Analysis report copied')).catch(()=>toast('Clipboard unavailable — use Print'));else toast('Clipboard unavailable — use Print')};
 $('printBtn').onclick=()=>window.print();$('clearHistory').onclick=()=>{history=[];$('scanCount').textContent='00';drawHistory();toast('Session history cleared')};
-</script></body></html>
+</script>
+<section style="margin:25px;padding:22px;background:#101b31;border:1px solid #294060;border-radius:14px;color:#edf5ff;font-family:Arial,sans-serif">
+<h2>About PhishGuard AI</h2>
+<p>Detect, Understand, Protect.</p>
+<p>PhishGuard AI helps users identify suspicious URLs and phishing messages through explainable security analysis.</p>
+<h3>Our Key Features</h3>
+<ul>
+<li>Suspicious URL analysis</li>
+<li>Email and message threat detection</li>
+<li>Risk scoring and warning indicators</li>
+<li>Safety recommendations for users</li>
+</ul>
+<p style="color:#8fa3c2">Stay alert. Think before you click.</p>
+</section>
+</body></html>
