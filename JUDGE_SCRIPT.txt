@@ -1,0 +1,13 @@
+JUDGE PRESENTATION SCRIPT
+
+“Phishing succeeds by manipulating people as much as by exploiting technology. Attackers use urgency, authority, fear and rewards to make people act before thinking.
+
+PhishGuard AI is a phishing detection and digital threat awareness platform. A user can inspect a suspicious URL or paste an email or SMS. The console identifies common warning indicators, gives an explainable risk score and recommends what the user should do next.
+
+Let me demonstrate. First, I load a lookalike URL. The system checks its structure and flags indicators such as unusual host patterns and sensitive-action wording. Next, I paste a bank-alert SMS. It identifies urgency, threats of account suspension, a request for OTP information and an embedded link.
+
+The important part is explainability: users see why something looks suspicious and what action they should take. We also avoid opening submitted links, which keeps this demonstration safe.
+
+This version is a working rule-based prototype. The next stage is integration with a properly secured reputation service and an evaluated machine-learning model. We will measure false positives and false negatives before claiming detection accuracy.
+
+Our objective is simple: help people pause, verify and avoid becoming the next victim.”
