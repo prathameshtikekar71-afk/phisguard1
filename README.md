@@ -1,4 +1,4 @@
-# SENTRIX AI backend prototype
+# SENTRIX AI 
 
 Frontend-agnostic FastAPI backend for phishing URL, message, and screenshot analysis.
 
