@@ -1,123 +1,67 @@
-# 🛡️ SENTRIX AI
+# SENTRIX AI backend prototype
 
-> A local, explainable phishing-awareness prototype for inspecting suspicious URLs and messages.
+Frontend-agnostic FastAPI backend for phishing URL, message, and screenshot analysis.
 
-**Event:** SRIJAN 2026 HACKFORGE  
-**Problem Statement:** PS02 — Phishing Detection & Digital Threat Awareness Platform
+## Run locally
 
----
+```powershell
+cd sentrix-backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+uvicorn app.main:app --host 127.0.0.1 --port 8001
+```
 
-## ✨ Features
+Open `http://localhost:8001/` for the SENTRIX AI interface. If port 8001 is unavailable, choose another free port with `--port 8010`.
 
-### 🔗 URL Inspector
-Checks for potential warning signs, including:
+## API endpoints
 
-- HTTP or HTTPS usage
-- Punycode and IP-address hosts
-- Unusually deep or long hostnames
-- Security-themed words in the hostname
-- Credentials embedded in the URL
-- URL shorteners
-- Sensitive-action words
-- Long paths or queries
+- `GET /health`
+- `POST /api/analyze/text` with `{ "text": "..." }`
+- `POST /api/analyze/url` with `{ "url": "https://...", "claimed_brand": "SBI" }`
+- `POST /api/analyze/screenshot` as multipart image upload
+- `POST /api/rescue/guide` with `{ "incident": "shared_otp" }`
 
-### 💬 Email & SMS Inspector
-Looks for patterns often used in scam messages:
+## URL safety behavior
 
-- Urgency and threats
-- Requests for passwords or one-time codes
-- Links that prompt the user to take action
-- Prize or reward bait
-- Unusual payment requests
-- Generic greetings
-- Attachment mentions
-- Requests for secrecy
-- Possible sender mismatch
-- HTTP links
+The prototype parses URLs and checks structure, brand mismatch, and optional Google Web Risk / VirusTotal integrations. It does not open submitted URLs. Missing threat-intelligence configuration is reported as `not_configured`, never as `safe`.
 
-### 📊 Scan Results
-- Animated scan sequence and threat console
-- Risk score with **LOW**, **MEDIUM**, or **HIGH** band
-- Explanation for each matched indicator
-- Recommended response
-- Copyable report
-- Print or save as PDF
-- Recent scan history
+Set API keys in `.env` to enable provider checks:
 
-### 📱 Runs Locally
-- Works in Chrome or Edge
-- No installation or API key required
-- Responsive desktop and mobile layout
-- Submitted links are **not opened**
-- Analysis runs locally in the browser
+```text
+GOOGLE_WEB_RISK_API_KEY=...
+VIRUSTOTAL_API_KEY=...
+```
 
----
+## Optional API-key setup
 
-## 🚀 Run Locally
+The prototype works without either key. Without keys, the local URL-structure checks, brand mismatch checks, risk scoring, Scam DNA, What-If simulator, and rescue guidance still work. The report will show `not_configured` for external providers.
 
-1. Extract the ZIP file.
-2. Open `index.html` in Chrome or Edge.
-3. Start inspecting URLs or messages.
+### Google Web Risk
 
-No server setup or API key is needed.
+1. Sign in to [Google Cloud Console](https://console.cloud.google.com/).
+2. Create or select a project and make sure billing is enabled.
+3. Open **APIs & Services → Library**, search for **Web Risk API**, and enable it.
+4. Open **APIs & Services → Credentials → Create credentials → API key**.
+5. Copy the generated key. Restrict it to the Web Risk API and, when deployed, restrict it by server IP where practical.
+6. Put it in `.env` as `GOOGLE_WEB_RISK_API_KEY=your_key` and restart Uvicorn.
 
----
+Google's current documentation describes the same project, billing, API enablement, and credentials flow in its [Web Risk URL detection guide](https://docs.cloud.google.com/web-risk/docs/detect-malicious-urls). The Lookup API currently includes a free monthly allowance, with paid usage above that allowance; check Google's pricing before public deployment.
 
-## 🎬 Judge Demo Flow
+### VirusTotal
 
-**Suggested duration: 2–3 minutes**
+1. Create a free account at [VirusTotal](https://www.virustotal.com/).
+2. Open the account menu and choose **API key**, or visit [My API key](https://www.virustotal.com/gui/my-apikey).
+3. Copy the personal public API key.
+4. Put it in `.env` as `VIRUSTOTAL_API_KEY=your_key` and restart Uvicorn.
 
-1. Introduce the phishing-awareness problem.
-2. Load **LOOKALIKE URL**, run the scan, and explain its URL indicators.
-3. Switch to **MESSAGE / EMAIL**, load **BANK SMS**, and run the scan.
-4. Explain the urgency, account threat, OTP request, and embedded link signals.
-5. Show the recommended response and copy or print the report.
-6. Load **ROUTINE MESSAGE** to show a lower score. Explain that no detected warning signs do not prove a message is safe.
+The integration sends URL lookups from the backend using the `x-apikey` header. VirusTotal's [official authentication documentation](https://docs.virustotal.com/reference/authentication) says to keep the key secret. Public API limits and terms apply; do not expose this key in frontend JavaScript or commit `.env` to source control.
 
----
+The frontend is served by the same FastAPI process, so no separate frontend build is required. It includes dashboard, message/email analysis, URL verification, screenshot OCR, Scam DNA, What-If education, community intelligence, and Victim Rescue Mode. Developer documentation endpoints are disabled in the product build.
 
-## ⚠️ Limitations
+Screenshot analysis uses Tesseract when it is installed. If it is unavailable, the interface provides a text fallback so the same analysis pipeline can still be used.
 
-SENTRIX AI is an **explainable, rule-based awareness prototype**. It is not a trained AI/ML classifier and does not use live threat-intelligence or URL-reputation services.
+Analysis reports are persisted in `sentrix.db` using SQLite. Set `DATABASE_PATH` in `.env` to move the database file. For a multi-user deployment, replace this local SQLite file with PostgreSQL or Supabase and add authentication before exposing the service publicly.
 
-It cannot confirm that a website is safe or malicious. A low score is **not proof of safety**.
-
-The current version does not contact a backend or send submitted text to a server. Even so, avoid pasting passwords, OTPs, banking details, or confidential content.
-
----
-
-## 🌐 Optional Public Demo
-
-To host a static public demo with Netlify Drop:
-
-1. Open [Netlify Drop](https://app.netlify.com/drop).
-2. Sign in if prompted.
-3. Drag the extracted project folder containing `index.html` onto the page.
-4. Use the HTTPS URL provided by Netlify.
-
-Static hosting does not add live threat intelligence.
-
----
-
-## 🔮 Suggested Future Work
-
-- Integrate a trusted URL-reputation service through a server-side API.
-- Store any API key in a server environment variable.
-- Add a trained text classifier and evaluate it using a labelled dataset.
-- Add multilingual support.
-- Explore safe redirect analysis in a sandbox.
-- Add domain-age and certificate intelligence.
-- Add user feedback and an analyst dashboard.
-- Measure precision, recall, false positives, and false negatives on a held-out dataset before making accuracy claims.
-
----
-
-## 🧭 Responsible Use
-
-Use SENTRIX AI to support awareness and careful decision-making. Treat its results as indicators for review, not as a guarantee that a link or message is safe.
-
----
-
-**Project:** SENTRIX AI  
-**Event:** SRIJAN 2026 HACKFORGE  
-**Problem:** PS02 — Phishing Detection & Digital Threat Awareness Platform
+This is an advisory prototype. Risk thresholds and rules need calibration with a labelled dataset before production use.

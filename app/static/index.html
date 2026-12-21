@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SENTRIX AI | Digital Self-Defense</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>SENTRIX AI</strong><small>Digital self-defense</small></div></div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-view="analyze">◎ <span>Analyze threat</span></button>
+        <button class="nav-item" data-view="intelligence">◈ <span>Scam intelligence</span></button>
+        <button class="nav-item" data-view="rescue">✚ <span>Victim rescue</span></button>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="topbar"><div><p class="eyebrow">DIGITAL SAFETY COMPANION</p><h1 id="page-title">How can we protect you today?</h1></div><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Change theme"><span id="theme-icon">☾</span><span id="theme-label">Theme</span></button></header>
+
+      <section id="view-dashboard" class="view active-view">
+        <div class="hero-card"><div><p class="eyebrow cyan">DETECT · UNDERSTAND · PROTECT · CONNECT</p><h2>See through scams before they see through you.</h2><p>Analyze a suspicious URL, message, email, or screenshot and get an explainable safety report.</p><button class="primary" data-go="analyze">Start analysis <span>→</span></button></div><div class="orb"><span>✦</span></div></div>
+        <div class="section-head"><div><p class="eyebrow">QUICK ACTIONS</p><h2>Choose what you received</h2></div></div>
+        <div class="quick-grid"><button class="quick-card" data-go="analyze" data-mode="message"><span class="quick-icon purple">💬</span><strong>Message or email</strong><small>WhatsApp, SMS, email text</small></button><button class="quick-card" data-go="analyze" data-mode="url"><span class="quick-icon blue">🔗</span><strong>Suspicious URL</strong><small>Verify a link safely</small></button><button class="quick-card" data-go="analyze" data-mode="screenshot"><span class="quick-icon orange">▧</span><strong>Screenshot</strong><small>Extract and analyze text</small></button></div>
+        <div class="stats-grid"><div class="stat-card"><span class="stat-icon">◉</span><div><small>Analysis engine</small><strong>Rule + intelligence</strong></div></div><div class="stat-card"><span class="stat-icon green">✓</span><div><small>Automatic URL opening</small><strong>Always disabled</strong></div></div><div class="stat-card"><span class="stat-icon orange">!</span><div><small>Emergency support</small><strong>Helpline 1930</strong></div></div></div>
+      </section>
+
+      <section id="view-analyze" class="view">
+        <div class="section-head"><div><p class="eyebrow">ANALYZE THREAT</p><h2>Submit what looks suspicious</h2><p class="muted">Your content is analyzed locally with explainable rules. Optional threat-intelligence services can be added later.</p></div></div>
+        <div class="analyzer-layout"><div class="panel input-panel"><div class="mode-tabs"><button class="mode-tab active" data-mode="message">Message / email</button><button class="mode-tab" data-mode="url">URL</button><button class="mode-tab" data-mode="screenshot">Screenshot</button></div>
+          <div id="message-form" class="mode-form"><label for="message-input">Paste the message or email</label><textarea id="message-input" rows="9" placeholder="Example: URGENT! Your SBI account will be blocked today. Update your KYC immediately: https://sbi-kyc-update.example.com"></textarea><button id="analyze-message" class="primary full">Analyze message</button></div>
+          <div id="url-form" class="mode-form hidden"><label for="url-input">Suspicious URL</label><input id="url-input" type="url" placeholder="https://example.com/login" /><label for="brand-input">Brand mentioned (optional)</label><input id="brand-input" placeholder="SBI, Amazon, Paytm..." /><label for="url-context">Message context (optional)</label><textarea id="url-context" rows="4" placeholder="Why did you receive this link?"></textarea><button id="analyze-url" class="primary full">Verify URL safely</button></div>
+          <div id="screenshot-form" class="mode-form hidden"><label for="screenshot-input">Upload a screenshot</label><div class="dropzone"><input id="screenshot-input" type="file" accept="image/*" /><span class="drop-icon">▧</span><strong>Choose an image</strong><small>PNG or JPG, up to 8 MB</small></div><label for="screenshot-text">Text fallback (optional)</label><textarea id="screenshot-text" rows="4" placeholder="If OCR is unavailable, paste the text from the screenshot here."></textarea><button id="analyze-screenshot" class="primary full">Analyze screenshot</button><p class="tiny">OCR works when Tesseract is installed. The text fallback lets you continue without it.</p></div>
+          <div id="loading" class="loading hidden"><span class="spinner"></span> Building your safety report…</div><div id="error" class="error hidden"></div>
+        </div><div id="result-panel" class="panel result-panel empty-result"><div class="result-placeholder"><span class="placeholder-icon">✦</span><h3>Your report will appear here</h3><p>Submit content to see the risk score, URL verification, Scam DNA, consequences, and recommended actions.</p></div></div></div>
+      </section>
+
+      <section id="view-intelligence" class="view"><div class="section-head"><div><p class="eyebrow">SCAM INTELLIGENCE</p><h2>Patterns reported by the community</h2><p class="muted">The prototype groups similar reports into potential clusters. These are awareness signals, not confirmed criminal networks.</p></div></div><div id="clusters" class="cluster-grid"></div></section>
+
+      <section id="view-rescue" class="view"><div class="section-head"><div><p class="eyebrow">VICTIM RESCUE MODE</p><h2>Already interacted with a suspicious message?</h2><p class="muted">Choose what happened to get an immediate response checklist.</p></div></div><div class="rescue-grid"><button class="rescue-card" data-incident="clicked_link">I clicked a suspicious link</button><button class="rescue-card" data-incident="shared_otp">I shared an OTP</button><button class="rescue-card" data-incident="shared_upi_pin">I shared my UPI PIN</button><button class="rescue-card" data-incident="entered_credentials">I entered banking credentials</button><button class="rescue-card" data-incident="transferred_money">I transferred money</button><button class="rescue-card" data-incident="installed_app">I installed a suspicious app</button></div><div id="rescue-result" class="panel rescue-result hidden"></div></section>
+
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

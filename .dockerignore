@@ -1,0 +1,6 @@
+.venv
+.env
+sentrix.db
+__pycache__
+*.pyc
+.git
