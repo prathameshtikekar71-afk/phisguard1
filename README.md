@@ -1,4 +1,4 @@
-# 🛡️ PhishGuard AI — Elite Edition
+# 🛡️ SENTRIX AI
 
 > A local, explainable phishing-awareness prototype for inspecting suspicious URLs and messages.
 
@@ -78,7 +78,7 @@ No server setup or API key is needed.
 
 ## ⚠️ Limitations
 
-PhishGuard AI is an **explainable, rule-based awareness prototype**. It is not a trained AI/ML classifier and does not use live threat-intelligence or URL-reputation services.
+SENTRIX AI is an **explainable, rule-based awareness prototype**. It is not a trained AI/ML classifier and does not use live threat-intelligence or URL-reputation services.
 
 It cannot confirm that a website is safe or malicious. A low score is **not proof of safety**.
 
@@ -114,10 +114,10 @@ Static hosting does not add live threat intelligence.
 
 ## 🧭 Responsible Use
 
-Use PhishGuard AI to support awareness and careful decision-making. Treat its results as indicators for review, not as a guarantee that a link or message is safe.
+Use SENTRIX AI to support awareness and careful decision-making. Treat its results as indicators for review, not as a guarantee that a link or message is safe.
 
 ---
 
-**Project:** PhishGuard AI  
+**Project:** SENTRIX AI  
 **Event:** SRIJAN 2026 HACKFORGE  
 **Problem:** PS02 — Phishing Detection & Digital Threat Awareness Platform
